@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0a0f">
+<title>Claude Live</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="logo">⚡ Claude Live</span>
+  <span class="top-right">
+    <span id="work-badge" class="work-badge">--</span>
+    <button class="settings-btn" id="settings-btn" title="设置" onclick="openSettings()">⚙</button>
+    <span id="conn-dot" class="dot red" title="连接状态"></span>
+  </span>
+</header>
+
+<!-- Settings modal -->
+<div class="modal-overlay" id="settings-modal" style="display:none" onclick="if(event.target===this)closeSettings()">
+  <div class="modal-box">
+    <h2>⚙ 设置</h2>
+    <label style="font-size:12px;color:var(--text-dim)">修改访问密码</label>
+    <input type="password" id="set-current-pw" placeholder="当前密码" style="margin-top:4px">
+    <input type="password" id="set-new-pw" placeholder="新密码（至少4位）">
+    <input type="password" id="set-confirm-pw" placeholder="确认新密码">
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="closeSettings()">取消</button>
+      <button class="btn-primary" id="save-pw-btn" onclick="savePassword()">保存</button>
+    </div>
+    <div class="msg" id="pw-msg" style="font-size:12px;text-align:center;margin-top:10px;min-height:18px"></div>
+  </div>
+</div>
+
+<!-- System + Work status bar -->
+<div class="sys-bar" id="sys-bar">
+  <span id="sys-host" class="mono">--</span>
+  <span>CPU <b id="sys-cpu">--</b></span>
+  <span>MEM <b id="sys-mem">--</b></span>
+</div>
+
+<!-- Session selector -->
+<div class="session-bar" id="session-bar">
+  <select id="session-select"></select>
+</div>
+
+<!-- Event feed -->
+<main id="feed" class="feed"></main>
+
+<div id="feed-end">
+  <span id="end-msg">等待 Claude 活动...</span>
+  <button id="load-history-btn" onclick="loadFullHistory()" style="display:block;margin:8px auto;padding:6px 16px;font-size:12px;background:var(--surface);color:var(--accent);border:1px solid var(--border);border-radius:14px;cursor:pointer;font-family:inherit;">加载完整历史</button>
+</div>
+
+<!-- Input area -->
+<div class="input-area" id="input-area">
+  <!-- Queue items -->
+  <div id="queue-list" class="queue-list"></div>
+  <!-- Input row -->
+  <div class="input-row">
+    <input type="text" id="prompt-input" placeholder="输入指令，回车发送..."
+           autocomplete="off" autocorrect="off" autocapitalize="off">
+    <button id="send-btn" title="发送">↑</button>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
